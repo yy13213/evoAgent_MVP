@@ -1,0 +1,57 @@
+experiment:
+  name: "evoagent-phase2-matbench-expt-gap"
+  phase: "phase2"
+  root_dir: "runs"
+  initial_population: 4
+  no_generation_limit: true
+
+capacity:
+  soft_capacity: 32
+  hard_capacity: 48
+  target_after_cull: 24
+
+parallelism:
+  agent_jobs: 32
+  claude_sessions: 32
+  auditors: 32
+  evaluators: 16
+  checkpoint_jobs: 8
+
+matbench:
+  cache_dir: "data_cache/matbench"
+  tasks:
+    - "matbench_expt_gap"
+  folds: [0, 1, 2, 3, 4]
+  require_prepared_bundles: true
+
+submission:
+  required_files:
+    - "submission/submission_manifest.json"
+    - "submission/run_report.json"
+    - "submission/token_usage.json"
+    - "submission/tool_usage.json"
+  prediction_columns:
+    - "sample_id"
+    - "prediction"
+
+scoring:
+  benchmark_weight: 0.90
+  token_weight: 0.10
+  token_reference_budget: 50000
+
+audit:
+  max_retries: 3
+  require_reproducible_run: true
+  require_log_completeness: true
+  check_implementation_drift: true
+  check_feedback_alignment: true
+  check_result_consistency: true
+
+long_running:
+  heartbeat_interval_seconds: 60
+  monitor_interval_seconds: 120
+  idle_soft_minutes: 20
+  idle_hard_minutes: 90
+  max_single_job_hours: 12
+  wakeup_retry_limit: 3
+

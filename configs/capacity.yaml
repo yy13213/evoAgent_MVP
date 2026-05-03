@@ -1,0 +1,7 @@
+soft_capacity: 32
+hard_capacity: 48
+target_after_cull: 24
+free_growth_policy: "no_cull"
+pressure_zone_policy: "biased_random_death"
+hard_limit_policy: "force_cull_to_target"
+

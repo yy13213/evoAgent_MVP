@@ -1,0 +1,13 @@
+claude:
+  command: "claude --dangerously-skip-permissions"
+  trust_workspace_answer: "1"
+  base_url: "http://59.67.225.68:8000"
+  model: "qwen-local"
+  max_context_tokens: 262144
+  attribution_header: 0
+  prompt_contract:
+    no_questions: true
+    one_uninterrupted_run: true
+    sufficient_testing_required: true
+    write_required_json_reports: true
+

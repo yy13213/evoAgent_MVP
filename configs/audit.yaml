@@ -1,0 +1,15 @@
+max_retries: 3
+checks:
+  implementation_drift: true
+  forbidden_path_access: true
+  log_completeness: true
+  token_ledger_completeness: true
+  tool_usage_completeness: true
+  submission_format: true
+  fold_completeness: true
+  result_consistency: true
+  feedback_alignment: true
+required_outputs:
+  - "audit/audit_report.json"
+  - "audit/audit_trace.jsonl"
+
